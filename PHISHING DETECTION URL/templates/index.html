@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h1>Phishing Detector</h1>
+    <h3>Accuracy: {{ accuracy }}%</h3>
+
+    <form action="/predict" method="post" onsubmit="showLoader()">
+        <input type="text" name="url" placeholder="Enter URL..." required>
+        <button type="submit">Check</button>
+    </form>
+
+    <div id="loader" class="loader" style="display:none;"></div>
+
+    {% if prediction_text %}
+    <div class="result 
+        {% if 'Legitimate' in prediction_text %}
+            safe
+        {% else %}
+            danger
+        {% endif %}
+    ">
+        <h2>{{ prediction_text }}</h2>
+        <p>Confidence: {{ confidence }}%</p>
+    </div>
+    {% endif %}
+
+    {% if reasons %}
+    <div class="result">
+        <h3>Why this result?</h3>
+        <ul>
+        {% for reason in reasons %}
+            <li>{{ reason }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <a href="/download">
+        <button>Download Report</button>
+    </a>
+
+    <h3>History</h3>
+    <ul>
+    {% for item in history %}
+        <li>{{ item.url }} - {{ item.result }} ({{ item.confidence }}%)</li>
+    {% endfor %}
+    </ul>
+</div>
+
+<script>
+function showLoader() {
+    document.getElementById("loader").style.display = "block";
+}
+</script>
+
+</body>
+</html>

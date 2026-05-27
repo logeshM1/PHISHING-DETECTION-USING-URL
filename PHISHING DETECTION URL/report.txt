@@ -1,0 +1,14 @@
+Phishing Detection Report
+
+URL: http://secure-login-paypal123.com
+Result: Phishing Website
+Confidence: 92.0%
+Reasons:
+ - No HTTPS (not secure)
+------------------------
+URL: https://www.amazon.in
+Result: Legitimate Website
+Confidence: 100.0%
+Reasons:
+ - URL appears normal
+------------------------
